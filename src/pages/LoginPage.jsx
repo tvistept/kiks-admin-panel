@@ -38,9 +38,6 @@ const LoginPage = ({ onLogin }) => {
         
         <form onSubmit={handleSubmit} className="login-form">
           <div className="input-group">
-            {/* <label htmlFor="accessCode" className="input-label">
-              Код доступа
-            </label> */}
             <input
               id="accessCode"
               type="password"

@@ -269,12 +269,6 @@
   font-weight: 600;
 }
 
-.results-info {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
-
 .results-count {
   background-color: var(--color-primary);
   color: var(--color-white);
@@ -415,6 +409,14 @@
   min-width: 100px;
 }
 
+.phone-cell {
+  min-width: 100px;
+}
+
+.tg-cell {
+  min-width: 100px;
+}
+
 .chatid-code {
   color: var(--color-text);
   font-size: 13px;
@@ -510,6 +512,36 @@
   color: #0056b3;
   background-color: rgba(0, 123, 255, 0.1);
   text-decoration: none;
+}
+
+.results-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.copy-table-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  /* transition: background 0.2s, border-color 0.2s; */
+}
+
+.copy-table-button:hover {
+  background-color: #ec4899;
+}
+
+.copy-table-button:active {
+  background-color: #ee2187;
 }
 
 /* Адаптивность */

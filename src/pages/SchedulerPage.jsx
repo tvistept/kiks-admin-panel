@@ -6,8 +6,16 @@ import BackButton from '../components/BackButton';
 import '../styles/SchedulerPage.css';
 
 const API_BASE_URL = 'https://kiks.space:8443/api';
-const START = 12;
-const END = 26; // 02:00 следующего дня
+// const START = 12;
+// const END = 26; // 02:00 следующего дня
+
+// Конфигурация часов работы для каждого клуба
+const HOURS_CONFIG = {
+  kiks1: { start: 12, end: 26 },
+  kiks2: { start: 12, end: 26 },
+  kiks3: { start: 12, end: 26 },
+  kiks4: { start: 18, end: 30 }, // 18:00 - 06:00 следующего дня
+};
 
 // Конфигурация столов для каждого клуба
 const TABLES_CONFIG = {
@@ -62,21 +70,13 @@ const SchedulerPage = () => {
   // Состояния для поиска по клубу и дате
   const [searchClub, setSearchClub] = useState('kiks1');
   const [searchDate, setSearchDate] = useState('');
-  
-  // Состояния для поиска по chat_id (оставляем для будущего использования)
-  const [searchByChatId, setSearchByChatId] = useState(false);
-  const [searchChatId, setSearchChatId] = useState('');
-  
+ 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   
   // Состояние для броней с АПИ
   const [apiBookings, setApiBookings] = useState([]);
-  
-  // Состояние для диалога подтверждения удаления
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [bookingToDelete, setBookingToDelete] = useState(null);
 
   // Состояние для хранения доступных дат
   const [dateOptions, setDateOptions] = useState([]);
@@ -190,6 +190,11 @@ const SchedulerPage = () => {
   tables.forEach((t) => {
     bookingsByTable[t] = apiBookings.filter((b) => b.table === t);
   });
+
+  // const hours = [];
+  // for (let h = START; h < END; h++) hours.push(h);
+  // Получаем часы работы для выбранного клуба
+  const { start: START, end: END } = HOURS_CONFIG[searchClub] || HOURS_CONFIG.kiks1;
 
   const hours = [];
   for (let h = START; h < END; h++) hours.push(h);

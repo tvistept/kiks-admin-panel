@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   // Solid icons
   faSearch,
+  faCopy,
   faCalendarXmark,
   faClock,
   faTrash,
@@ -39,6 +40,7 @@ import {
 // Экспортируем иконки для использования
 export const Icons = {
   search: faSearch,
+  copy: faCopy,
   calendarXmark: faCalendarXmark,
   clock: faClock,
   trash: faTrash,
@@ -95,6 +97,7 @@ export const Icon = ({ name, size = 'lg', color, className = '', ...props }) => 
 
 // Компоненты для конкретных иконок (опционально)
 export const SearchIcon = (props) => <Icon name="search" {...props} />;
+export const CopyIcon = (props) => <Icon name="copy" {...props} />;
 export const CalendarXmarkIcon = (props) => <Icon name="calendarXmark" {...props} />;
 export const calendarDayIcon = (props) => <Icon name="calendarDay" {...props} />;
 export const ClockIcon = (props) => <Icon name="clock" {...props} />;

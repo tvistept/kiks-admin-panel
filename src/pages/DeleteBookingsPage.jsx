@@ -130,6 +130,7 @@ const DeleteBookingsPage = () => {
           throw new Error('Ошибка загрузки броней по chat_id');
         }
         results = await response.json();
+        
         setSearchResults(results);
 
         if (results.length === 0) {
@@ -150,7 +151,7 @@ const DeleteBookingsPage = () => {
       }
       
       try {
-        const response = await fetch(`${API_BASE_URL}/get-bookings-by-date?club_id=${searchClub}&booking_date=${searchDate}`);
+        const response = await fetch(`${API_BASE_URL}/get-bookings-by-date-with-users?club_id=${searchClub}&booking_date=${searchDate}`);
         if (!response.ok) {
           throw new Error('Ошибка загрузки броней по дате');
         }
@@ -254,6 +255,58 @@ const DeleteBookingsPage = () => {
     const trimmed = time.substring(0, 5);
     return trimmed;
   }
+
+  // Формирование текста таблицы для копирования (TSV — вставляется в Excel/Sheets)
+  const buildTableText = () => {
+    const headers = [
+      'Пользователь', 'Клуб', 'Дата', 'Время', 'Стол', 'Часы', 'Chat ID', 'Телефон', 'Телега'
+    ];
+
+    const rows = searchResults.map((b) => [
+      b.user_name ?? '',
+      getClubName(b.club_id),
+      formatDate(b.booking_date),
+      b.time ? formatTime(b.time) : '',
+      `Стол ${b.table}`,
+      `${b.hours} ч`,
+      b.chat_id ?? '',
+      b.phone ?? '',
+      b.tg_name ?? '',
+    ]);
+
+    return [headers, ...rows]
+      .map((row) => row.map((cell) => String(cell).replace(/\t/g, ' ')).join('\t'))
+      .join('\n');
+  };
+
+  // Копирование всех данных таблицы в буфер обмена
+  const handleCopyTable = async () => {
+    if (searchResults.length === 0) return;
+
+    const text = buildTableText();
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        // Фолбэк для http/старых браузеров
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+      setSuccess(`Скопировано строк: ${searchResults.length}`);
+      setTimeout(() => setSuccess(''), 2000);
+    } catch (err) {
+      console.error('Ошибка копирования:', err);
+      setError('Не удалось скопировать данные в буфер обмена');
+    }
+  };
 
   // Проверяем при монтировании, есть ли сохраненное состояние
   React.useEffect(() => {
@@ -441,6 +494,14 @@ const DeleteBookingsPage = () => {
               <span className="results-count">
                 Найдено: {searchResults.length}
               </span>
+              <button
+                type="button"
+                onClick={handleCopyTable}
+                className="copy-table-button"
+                title="Скопировать все данные таблицы в буфер обмена"
+              >
+                <Icon name="copy" size="sm" className="back-icon"/>
+              </button>
             </div>
           </div>
 
@@ -455,6 +516,8 @@ const DeleteBookingsPage = () => {
                   <th>Стол</th>
                   <th>Часы</th>
                   <th>Chat ID</th>
+                  <th>Телефон</th>
+                  <th>Телега</th>
                   <th></th>
                 </tr>
               </thead>
@@ -491,6 +554,12 @@ const DeleteBookingsPage = () => {
                       >
                         {booking.chat_id}
                       </code>
+                    </td>
+                    <td className="phone-cell">
+                      <span className="date-text">{booking.phone}</span>
+                    </td>
+                    <td className="tg-cell">
+                      <span className="date-text">{booking.tg_name}</span>
                     </td>
                     <td className="actions-cell">
                       <button
