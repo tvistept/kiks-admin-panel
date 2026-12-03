@@ -109,7 +109,7 @@ const SchedulerPage = () => {
     setSuccess('');
     
     try {
-      const response = await fetch(`${API_BASE_URL}/get-bookings-by-date?club_id=${club}&booking_date=${date}`);
+      const response = await fetch(`${API_BASE_URL}/get-bookings-by-date-with-users?club_id=${club}&booking_date=${date}`);
       
       if (!response.ok) {
         throw new Error('Ошибка загрузки броней');

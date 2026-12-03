@@ -239,8 +239,16 @@ const DeleteBookingsPage = () => {
   };
 
   // Получение названия клуба
-  const getClubName = (clubCode) => {
-    return clubCode === 'kiks1' ? 'Марата' : 'Каменноостровский';
+  const getClubName = (clubId) => {
+    let clubName = '';
+    switch (clubId) {
+      case 'kiks1': clubName = 'Марата'; break;
+      case 'kiks2': clubName = 'Каменноостровский'; break;
+      case 'kiks3': clubName = 'Севкабель'; break;
+      case 'kiks4': clubName = 'Некикс'; break;
+      default: clubName = '';
+    }
+    return clubName;
   };
 
   const formatDate = (isoString) => {
@@ -259,17 +267,14 @@ const DeleteBookingsPage = () => {
   // Формирование текста таблицы для копирования (TSV — вставляется в Excel/Sheets)
   const buildTableText = () => {
     const headers = [
-      'Пользователь', 'Клуб', 'Дата', 'Время', 'Стол', 'Часы', 'Chat ID', 'Телефон', 'Телега'
+      'Пользователь', 'Время', 'Стол', 'Часы', 'Телефон', 'Телега'
     ];
 
     const rows = searchResults.map((b) => [
       b.user_name ?? '',
-      getClubName(b.club_id),
-      formatDate(b.booking_date),
       b.time ? formatTime(b.time) : '',
       `Стол ${b.table}`,
       `${b.hours} ч`,
-      b.chat_id ?? '',
       b.phone ?? '',
       b.tg_name ?? '',
     ]);

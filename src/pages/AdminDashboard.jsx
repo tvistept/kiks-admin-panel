@@ -63,8 +63,8 @@ const AdminDashboard = ({ onLogout }) => {
     },
     {
       id: 6,
-      title: 'Удаление броней',
-      description: 'Удаление существующих броней',
+      title: 'Поиск и удаление броней',
+      description: 'Поиск и удаление существующих броней',
       path: '/admin/delete-bookings',
       color: '#ef4444',
       icon: 'trash'
