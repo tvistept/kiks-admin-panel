@@ -21,7 +21,7 @@ const HOURS_CONFIG = {
 const TABLES_CONFIG = {
   kiks1: [3, 4, 5, 6, 7],
   kiks2: [3, 4, 5, 6, 7, 8],
-  kiks3: [3, 4, 5, 6],
+  kiks3: [2, 3, 4, 5, 6],
   kiks4: [3, 4, 5],
 };
 
